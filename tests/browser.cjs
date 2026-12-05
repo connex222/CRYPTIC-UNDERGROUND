@@ -126,7 +126,9 @@ async function main(){
   await primary.page.locator("#board .cell").nth(blank.r*blank.size+blank.c).click();
   await primary.page.keyboard.press(blank.a);
   check(!(await primary.page.locator("#board .cell").nth(blank.r*blank.size+blank.c).evaluate(el=>el.classList.contains("pencil"))),"inking resolves tentative entry");
+  check(await primary.page.locator(".cell.cur").evaluate(el=>document.activeElement===el),"grid keyboard focus follows entry");
   await primary.page.reload();
+  check(await primary.page.evaluate(({r,c,a})=>letters[r][c]===a,blank),"refresh retains typed letter");
   check(await primary.page.locator(".cell.locked").count()===before+1,"refresh retains given letter");
   const route=await primary.page.locator("#bReference");
   await route.click();

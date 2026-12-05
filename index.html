@@ -1202,6 +1202,7 @@ function draw(){
   var e=entries[cur], lit={};
   for(var k=0;k<e.cells.length;k++) lit[e.cells[k][0]+","+e.cells[k][1]]=1;
   var cc=e.cells[pos];
+  var focused=document.activeElement;
   for(var r=0;r<N;r++) for(var c=0;c<N;c++){
     if(blocked[r][c]) continue;
     var el=cellEls[r][c], ch=letters[r][c]||"";
@@ -1219,6 +1220,9 @@ function draw(){
       (pencilled[r][c]?", tentative":"")+(locked[r][c]?", given":"")+
       (selected?", selected, "+e.num+(e.dir==="A"?" Across":" Down"):""));
     el.setAttribute("aria-pressed",selected?"true":"false");
+  }
+  if(focused&&focused.classList.contains("cell")&&focused!==cellEls[cc[0]][cc[1]]){
+    cellEls[cc[0]][cc[1]].focus({preventScroll:true});
   }
   document.getElementById("bDirection").textContent="Direction: "+(e.dir==="A"?"Across":"Down");
   document.getElementById("bPencil").textContent="Pencil: "+(pencilMode?"On":"Off");
@@ -1471,7 +1475,7 @@ document.getElementById("bShare").addEventListener("click",function(){
     });
     if(ri===2){
       var bk=document.createElement("button");
-      bk.className="key wide"; bk.textContent="DEL";
+      bk.className="key wide"; bk.textContent="DEL"; bk.setAttribute("aria-label","Delete letter");
       bk.addEventListener("click", backspace);
       d.appendChild(bk);
     }
